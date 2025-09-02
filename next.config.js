@@ -2,24 +2,33 @@
 const nextConfig = {
   output: 'standalone',
   experimental: {
-    appDir: true,
+    serverComponentsExternalPackages: []
   },
   images: {
-    domains: ['localhost'],
+    unoptimized: true
   },
+  trailingSlash: true,
   async headers() {
     return [
       {
         source: '/(.*)',
         headers: [
           {
-            key: 'Cache-Control',
-            value: 'public, max-age=31536000, immutable',
+            key: 'X-Frame-Options',
+            value: 'DENY'
           },
-        ],
-      },
-    ]
-  },
-}
+          {
+            key: 'X-Content-Type-Options',
+            value: 'nosniff'
+          },
+          {
+            key: 'Referrer-Policy',
+            value: 'strict-origin-when-cross-origin'
+          }
+        ]
+      }
+    ];
+  }
+};
 
-module.exports = nextConfig
+module.exports = nextConfig;
