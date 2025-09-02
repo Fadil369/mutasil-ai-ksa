@@ -1,0 +1,13 @@
+tunnel: 18d8c680-0d5e-47f9-af45-92ea8d1c267b
+credentials-file: /home/ubuntu/.cloudflared/18d8c680-0d5e-47f9-af45-92ea8d1c267b.json
+
+ingress:
+  - hostname: mutasil.brainsait.com
+    service: http://localhost:3000
+  - hostname: api.mutasil.brainsait.com
+    service: http://localhost:8000
+  - hostname: mutasil-ai.fadil369.com
+    service: http://localhost:3000
+  - hostname: api.mutasil-ai.fadil369.com
+    service: http://localhost:8000
+  - service: http_status:404
